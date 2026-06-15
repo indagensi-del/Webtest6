@@ -1,564 +1,658 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gereja Bethel Malaysia — I Love My Church</title>
-<meta name="description" content="Gereja Bethel Malaysia — a community of faith, hope, and love. Join us in worship every Sunday in Johor Bahru. All are welcome." />
+<title>Gereja Bethel Malaysia — Aku Cinta Gerejaku</title>
 
 <!-- ============================================================
      GOOGLE FONTS
-     Cormorant Garamond  → editorial serif for headings
-     Jost                → clean sans-serif for body
+     Cormorant Garamond — editorial serif for headings
+     Jost — clean modern sans-serif for body
 ============================================================ -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap"
+  rel="stylesheet"
+/>
 
 <style>
 /* ============================================================
    DESIGN TOKENS
-   The whole palette lives here so it stays consistent.
 ============================================================ */
-:root{
-  --bg:        #FFFFFF;   /* primary background          */
-  --navy:      #1B2A4A;   /* headings, navbar, footer    */
-  --navy-soft: #2a3c5f;   /* lighter navy for gradients  */
-  --gold:      #B8962E;   /* accents, borders, icons     */
-  --gold-soft: #d8bd6a;   /* lighter gold for hovers     */
-  --grey:      #F7F6F3;   /* light section backgrounds   */
-  --text:      #3D3D3D;   /* body copy                   */
-  --line:      #e6e3dc;   /* hairline borders            */
+:root {
+  --white:      #FFFFFF;
+  --navy:       #1B2A4A;
+  --navy-deep:  #131F38;
+  --gold:       #B8962E;
+  --gold-soft:  #cdae4f;
+  --grey-light: #F7F6F3;
+  --grey-line:  #e6e3dc;
+  --text:       #3D3D3D;
+  --text-soft:  #6b6b6b;
 
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --sans:  "Jost", system-ui, sans-serif;
+  --serif: "Cormorant Garamond", serif;
+  --sans:  "Jost", sans-serif;
 
   --maxw: 1200px;
-  --ease: cubic-bezier(.25,.8,.25,1);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ============================================================
    RESET & BASE
 ============================================================ */
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:var(--sans);
-  color:var(--text);
-  background:var(--bg);
-  line-height:1.7;
-  font-weight:300;
-  -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
-}
-img{max-width:100%;display:block}
-a{text-decoration:none;color:inherit}
-ul{list-style:none}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* Headings default to the serif display face */
-h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);font-weight:500;line-height:1.15}
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
-/* Utility: all-caps eyebrow labels with wide tracking */
-.eyebrow{
-  font-family:var(--sans);
-  font-size:.72rem;
-  font-weight:500;
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:var(--gold);
+body {
+  font-family: var(--sans);
+  font-weight: 300;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
-.container{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+img { display: block; max-width: 100%; }
+a   { text-decoration: none; color: inherit; }
+ul  { list-style: none; }
 
-/* Section vertical rhythm */
-.section{padding:96px 0}
-.section--grey{background:var(--grey)}
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--navy); font-weight: 500; line-height: 1.15; }
 
-/* Shared section heading block */
-.sec-head{text-align:center;max-width:640px;margin:0 auto 56px}
-.sec-head .eyebrow{display:block;margin-bottom:14px}
-.sec-head h2{font-size:clamp(2.1rem,4vw,3rem)}
-.sec-head .rule{
-  width:54px;height:2px;background:var(--gold);
-  margin:20px auto 0;
+/* Re-usable all-caps eyebrow label */
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
+
+.container { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: 28px; }
+
+.section { padding: 92px 0; }
+.section--grey  { background: var(--grey-light); }
+.section--white { background: var(--white); }
+
+/* Centered section heading block */
+.section-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+.section-head .eyebrow { display: block; margin-bottom: 14px; }
+.section-head h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
+.section-head p { color: var(--text-soft); margin-top: 14px; }
+
+/* Buttons -------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 15px 30px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.35s var(--ease);
+}
+.btn--gold {
+  background: var(--gold);
+  color: var(--white);
+  border-color: var(--gold);
+}
+.btn--gold:hover { background: transparent; color: var(--gold); }
+
+.btn--outline-gold {
+  background: transparent;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.btn--outline-gold:hover { background: var(--gold); color: var(--white); }
+
+.btn--outline-white {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+.btn--outline-white:hover { background: var(--white); color: var(--navy); }
 
 /* ============================================================
    1. TOP BAR
 ============================================================ */
-.topbar{
-  background:var(--navy);
-  color:#cdd4e0;
-  font-size:.78rem;
-  letter-spacing:.04em;
+.topbar {
+  background: var(--navy-deep);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
 }
-.topbar__inner{
-  display:flex;align-items:center;justify-content:space-between;
-  height:40px;
+.topbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
 }
-.topbar__welcome{font-weight:300}
-.topbar__right{display:flex;align-items:center;gap:18px}
-.topbar__socials{display:flex;gap:14px}
-.topbar__socials a{color:#aeb7c7;transition:color .25s var(--ease)}
-.topbar__socials a:hover{color:var(--gold-soft)}
-.topbar__socials svg{width:15px;height:15px;display:block}
-.lang-toggle{
-  display:flex;align-items:center;gap:6px;
-  font-weight:400;letter-spacing:.1em;
+.topbar__welcome { letter-spacing: 0.12em; }
+.topbar__right { display: flex; align-items: center; gap: 20px; }
+.topbar__socials { display: flex; gap: 14px; }
+.topbar__socials a { color: rgba(255, 255, 255, 0.7); transition: color 0.3s; display: inline-flex; }
+.topbar__socials a:hover { color: var(--gold-soft); }
+.topbar__socials svg { width: 15px; height: 15px; }
+.topbar__lang { display: flex; gap: 8px; align-items: center; }
+.topbar__lang button {
+  background: none; border: none; color: rgba(255, 255, 255, 0.6);
+  font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.08em;
+  cursor: pointer; padding: 0; transition: color 0.3s;
 }
-.lang-toggle button{
-  background:none;border:none;color:#8b95a8;cursor:pointer;
-  font-family:var(--sans);font-size:.78rem;letter-spacing:.1em;
-  padding:0;transition:color .25s var(--ease);
-}
-.lang-toggle button.active,
-.lang-toggle button:hover{color:var(--gold-soft)}
-.lang-toggle .sep{color:#46506a}
+.topbar__lang button.is-active, .topbar__lang button:hover { color: var(--gold-soft); }
+.topbar__lang span { color: rgba(255, 255, 255, 0.3); }
 
 /* ============================================================
    2. STICKY NAVBAR
 ============================================================ */
-.nav{
-  position:sticky;top:0;z-index:100;
-  background:var(--bg);
-  border-bottom:1px solid var(--line);
-  transition:box-shadow .35s var(--ease),background .35s var(--ease);
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid transparent;
+  transition: box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
 }
-.nav.scrolled{box-shadow:0 6px 26px rgba(27,42,74,.10)}
-.nav__inner{
-  display:flex;align-items:center;justify-content:space-between;
-  height:78px;
+.nav.scrolled {
+  box-shadow: 0 6px 28px rgba(27, 42, 74, 0.08);
+  border-bottom-color: var(--grey-line);
 }
-.nav__logo{
-  font-family:var(--serif);
-  color:var(--navy);
-  font-size:1.55rem;
-  font-weight:600;
-  letter-spacing:.01em;
-  line-height:1;
-  display:flex;flex-direction:column;
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 84px;
 }
-.nav__logo span{
-  font-family:var(--sans);
-  font-size:.6rem;letter-spacing:.32em;font-weight:500;
-  color:var(--gold);margin-top:3px;text-transform:uppercase;
+.nav__logo {
+  font-family: var(--serif);
+  color: var(--navy);
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
 }
+.nav__logo span { display: block; font-size: 0.62rem; font-family: var(--sans); font-weight: 400; letter-spacing: 0.28em; color: var(--gold); text-transform: uppercase; margin-top: 2px; }
 
-/* Center nav links */
-.nav__links{display:flex;gap:34px}
-.nav__links a{
-  position:relative;
-  font-size:.82rem;font-weight:400;letter-spacing:.12em;
-  text-transform:uppercase;color:var(--navy);
-  padding:6px 0;
+.nav__links { display: flex; gap: 34px; }
+.nav__links a {
+  position: relative;
+  font-size: 0.82rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  padding: 6px 0;
 }
-/* Gold underline animates in on hover */
-.nav__links a::after{
-  content:"";position:absolute;left:0;bottom:0;
-  width:100%;height:1.5px;background:var(--gold);
-  transform:scaleX(0);transform-origin:left;
-  transition:transform .35s var(--ease);
+/* Animated gold underline on hover */
+.nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1.5px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
 }
-.nav__links a:hover::after{transform:scaleX(1)}
+.nav__links a:hover::after { transform: scaleX(1); }
 
-/* CTA button — gold border, transparent bg */
-.btn-cta{
-  border:1px solid var(--gold);
-  color:var(--navy);
-  background:transparent;
-  font-family:var(--sans);
-  font-size:.74rem;font-weight:500;letter-spacing:.18em;
-  text-transform:uppercase;
-  padding:12px 22px;
-  cursor:pointer;
-  transition:background .3s var(--ease),color .3s var(--ease);
-}
-.btn-cta:hover{background:var(--gold);color:#fff}
+.nav__cta { display: flex; align-items: center; gap: 18px; }
 
-/* Hamburger (hidden on desktop) */
-.hamburger{
-  display:none;background:none;border:none;cursor:pointer;
-  width:30px;height:24px;position:relative;
+/* Hamburger */
+.nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 6px;
 }
-.hamburger span{
-  position:absolute;left:0;height:2px;width:100%;background:var(--navy);
-  transition:transform .3s var(--ease),opacity .3s var(--ease);
-}
-.hamburger span:nth-child(1){top:2px}
-.hamburger span:nth-child(2){top:11px}
-.hamburger span:nth-child(3){top:20px}
-.hamburger.open span:nth-child(1){transform:translateY(9px) rotate(45deg)}
-.hamburger.open span:nth-child(2){opacity:0}
-.hamburger.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.nav__burger span { width: 24px; height: 2px; background: var(--navy); transition: all 0.3s var(--ease); }
+.nav__burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__burger.open span:nth-child(2) { opacity: 0; }
+.nav__burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ============================================================
    3. HERO
 ============================================================ */
-.hero{
-  position:relative;
-  min-height:88vh;
-  display:flex;align-items:center;justify-content:center;
-  text-align:center;color:#fff;
-  overflow:hidden;
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  overflow: hidden;
 }
-/* Placeholder "image" = layered navy gradient with soft light */
-.hero__bg{
-  position:absolute;inset:0;
+/* Placeholder "image" = layered navy gradient + faint texture */
+.hero__bg {
+  position: absolute; inset: 0;
   background:
-    radial-gradient(120% 90% at 50% 0%, rgba(184,150,46,.18) 0%, transparent 55%),
-    linear-gradient(160deg, #1f3157 0%, #1B2A4A 45%, #141f37 100%);
+    radial-gradient(ellipse at 50% 20%, rgba(184, 150, 46, 0.18), transparent 55%),
+    linear-gradient(160deg, #243a63 0%, var(--navy) 45%, var(--navy-deep) 100%);
 }
-/* Subtle architectural arch texture drawn in SVG */
-.hero__bg::after{
-  content:"";position:absolute;inset:0;opacity:.10;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='200' viewBox='0 0 160 200'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Cpath d='M30 200 V70 a50 50 0 0 1 100 0 V200'/%3E%3Cpath d='M55 200 V90 a25 25 0 0 1 50 0 V200'/%3E%3Cline x1='80' y1='30' x2='80' y2='200'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:200px 250px;
+.hero__bg::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 26px);
+  opacity: 0.6;
 }
-/* Dark vignette so text stays crisp */
-.hero__bg::before{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg, rgba(20,31,55,.35) 0%, rgba(20,31,55,.65) 100%);
-  z-index:1;
+.hero__inner { position: relative; z-index: 2; max-width: 800px; padding: 40px 28px; }
+.hero .eyebrow { color: var(--gold-soft); }
+.hero h1 {
+  color: var(--white);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-weight: 500;
+  margin: 22px 0 18px;
 }
-.hero__content{position:relative;z-index:2;padding:40px 24px;max-width:860px}
-.hero__content .eyebrow{color:var(--gold-soft);display:block;margin-bottom:22px}
-.hero h1{
-  color:#fff;font-weight:500;
-  font-size:clamp(2.6rem,6.5vw,5rem);
-  line-height:1.08;
+.hero h1 em { font-style: italic; color: var(--gold-soft); }
+.hero__sub {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 560px;
+  margin: 0 auto 38px;
 }
-.hero h1 em{font-style:italic;color:var(--gold-soft);font-weight:500}
-.hero__sub{
-  font-weight:300;font-size:clamp(1rem,2vw,1.15rem);
-  color:#e3e7ef;max-width:620px;margin:26px auto 38px;
-  letter-spacing:.01em;
-}
-.hero__btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.btn{
-  font-family:var(--sans);font-size:.78rem;font-weight:500;
-  letter-spacing:.16em;text-transform:uppercase;
-  padding:15px 34px;cursor:pointer;border:1px solid transparent;
-  transition:all .3s var(--ease);
-}
-.btn--gold{background:var(--gold);color:#fff;border-color:var(--gold)}
-.btn--gold:hover{background:transparent;color:var(--gold-soft);border-color:var(--gold-soft)}
-.btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
-.btn--ghost:hover{background:#fff;color:var(--navy);border-color:#fff}
+.hero__buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 
-/* Scroll-down arrow */
-.hero__scroll{
-  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
-  z-index:2;color:rgba(255,255,255,.7);
-  animation:bob 2.4s ease-in-out infinite;
+/* Scroll indicator */
+.hero__scroll {
+  position: absolute;
+  bottom: 30px; left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.7);
+  animation: bob 2.2s ease-in-out infinite;
 }
-.hero__scroll svg{width:26px;height:26px}
-@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(9px)}}
+.hero__scroll svg { width: 22px; height: 22px; }
+@keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 10px); } }
 
 /* ============================================================
    4. MARQUEE BAR
 ============================================================ */
-.marquee{
-  background:var(--navy);
-  border-top:1px solid var(--gold);
-  border-bottom:1px solid var(--gold);
-  overflow:hidden;white-space:nowrap;
+.marquee {
+  background: var(--navy);
+  border-top: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  overflow: hidden;
+  white-space: nowrap;
 }
-.marquee__track{
-  display:inline-flex;
-  padding:14px 0;
-  animation:scroll-x 30s linear infinite;
+.marquee__track {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 14px 0;
+  animation: scroll-left 30s linear infinite;
 }
-.marquee:hover .marquee__track{animation-play-state:paused}
-.marquee__track span{
-  color:#fff;font-size:.84rem;letter-spacing:.14em;
-  text-transform:uppercase;font-weight:300;
-  padding:0 28px;
+.marquee__track span {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding-inline: 6px;
 }
-.marquee__track span b{color:var(--gold-soft);font-weight:500}
-@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee__track span b { color: var(--gold-soft); font-weight: 500; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+@keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ============================================================
    5. WELCOME SECTION
 ============================================================ */
-.welcome__grid{
-  display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;
+.welcome__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 70px;
+  align-items: center;
 }
-/* Left: scripture pull-quote */
-.scripture{
-  border-left:3px solid var(--gold);
-  padding-left:34px;
+.welcome__quote {
+  border-left: 3px solid var(--gold);
+  padding-left: 36px;
 }
-.scripture blockquote{
-  font-family:var(--serif);font-style:italic;
-  font-size:clamp(1.6rem,3.2vw,2.4rem);
-  line-height:1.35;color:var(--navy);font-weight:500;
+.welcome__quote p {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  line-height: 1.32;
+  color: var(--navy);
 }
-.scripture cite{
-  display:block;margin-top:20px;font-style:normal;
-  font-family:var(--sans);font-size:.78rem;letter-spacing:.2em;
-  text-transform:uppercase;color:var(--gold);
+.welcome__quote cite {
+  display: block;
+  margin-top: 22px;
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
 }
-/* Right: pastor message */
-.pastor__label{display:block;margin-bottom:16px}
-.pastor h3{font-size:1.7rem;margin-bottom:18px}
-.pastor p{margin-bottom:16px;font-size:1.02rem}
-.pastor__sign{display:flex;align-items:center;gap:16px;margin-top:24px}
-.pastor__portrait{
-  width:64px;height:64px;border-radius:50%;flex:0 0 64px;
-  background:linear-gradient(150deg,#243758,#1B2A4A);
-  border:2px solid var(--gold);
-  display:flex;align-items:center;justify-content:center;
-  color:var(--gold-soft);
+.welcome__msg .eyebrow { display: block; margin-bottom: 16px; }
+.welcome__msg h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 20px; }
+.welcome__msg p { color: var(--text-soft); margin-bottom: 16px; }
+.welcome__pastor {
+  display: flex; align-items: center; gap: 18px;
+  margin-top: 30px; padding-top: 26px;
+  border-top: 1px solid var(--grey-line);
 }
-.pastor__portrait svg{width:34px;height:34px}
-.pastor__name{font-family:var(--serif);font-size:1.25rem;color:var(--navy);font-weight:600}
-.pastor__title{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.welcome__portrait {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #2c4267, var(--navy));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-soft);
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  border: 2px solid var(--gold);
+}
+.welcome__pastor strong { display: block; font-family: var(--serif); font-size: 1.25rem; color: var(--navy); font-weight: 600; }
+.welcome__pastor span { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 
 /* ============================================================
-   6. SERVICE TIMES
+   6. MASS & SERVICE TIMES
 ============================================================ */
-.times__grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:30px;
+.schedule__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
 }
-.time-card{
-  background:var(--bg);
-  border:1px solid var(--line);
-  border-top:3px solid var(--gold);
-  padding:38px 32px;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+.sched-card {
+  background: var(--white);
+  border: 1px solid var(--grey-line);
+  border-top: 3px solid var(--gold);
+  padding: 40px 34px;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
-.time-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(27,42,74,.10)}
-.time-card h3{font-size:1.5rem;margin-bottom:6px}
-.time-card .time-card__tag{
-  font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--gold);display:block;margin-bottom:22px;
+.sched-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(27, 42, 74, 0.1); }
+.sched-card h3 { font-size: 1.7rem; margin-bottom: 6px; }
+.sched-card > .eyebrow { display: block; margin-bottom: 22px; color: var(--text-soft); }
+.sched-card ul li {
+  display: flex; justify-content: space-between;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--grey-line);
+  font-size: 0.92rem;
 }
-.time-card ul li{
-  display:flex;justify-content:space-between;align-items:baseline;
-  padding:13px 0;border-bottom:1px solid var(--line);
-  font-size:.95rem;
-}
-.time-card ul li:last-child{border-bottom:none}
-.time-card .t-time{font-family:var(--serif);font-size:1.15rem;color:var(--navy);font-weight:600;white-space:nowrap}
-.time-card .t-name{color:var(--text);font-weight:300}
+.sched-card ul li:last-child { border-bottom: none; }
+.sched-card ul li span:first-child { color: var(--text); }
+.sched-card ul li span:last-child { color: var(--gold); font-weight: 500; letter-spacing: 0.04em; }
 
 /* ============================================================
    7. NEWS & ANNOUNCEMENTS
 ============================================================ */
-.news__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.news-card{
-  background:var(--bg);border:1px solid var(--line);
-  display:flex;flex-direction:column;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+.news__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 34px;
 }
-.news-card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(27,42,74,.10)}
-.news-card__img{
-  height:200px;
-  background:linear-gradient(150deg,var(--navy-soft),var(--navy));
-  position:relative;overflow:hidden;
+.news-card {
+  background: var(--white);
+  border: 1px solid var(--grey-line);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
-.news-card__img::after{
-  content:"";position:absolute;inset:0;opacity:.14;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Ccircle cx='40' cy='40' r='26'/%3E%3Cline x1='40' y1='14' x2='40' y2='66'/%3E%3Cline x1='14' y1='40' x2='66' y2='40'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:80px 80px;
+.news-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(27, 42, 74, 0.1); }
+.news-card__img {
+  height: 190px;
+  background: linear-gradient(135deg, #e9e6df, #d8d4ca);
+  position: relative;
+  overflow: hidden;
 }
-.news-card__body{padding:28px 26px 30px;flex:1;display:flex;flex-direction:column}
-.news-card .eyebrow{margin-bottom:12px}
-.news-card h3{
-  font-size:1.45rem;line-height:1.25;margin-bottom:10px;
+.news-card__img::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 30%, rgba(184,150,46,0.16), transparent 60%);
 }
-.news-card h3 a{position:relative;display:inline}
-.news-card h3 a::after{
-  content:"";position:absolute;left:0;bottom:-2px;width:100%;height:1.5px;
-  background:var(--gold);transform:scaleX(0);transform-origin:left;
-  transition:transform .35s var(--ease);
+.news-card__body { padding: 28px 28px 32px; }
+.news-card .eyebrow { display: block; margin-bottom: 12px; }
+.news-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  display: inline;
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  transition: background-size 0.4s var(--ease);
 }
-.news-card:hover h3 a::after{transform:scaleX(1)}
-.news-card__date{
-  font-size:.74rem;letter-spacing:.08em;color:#9a958a;margin-bottom:14px;
+.news-card:hover h3 { background-size: 100% 1.5px; }
+.news-card__date {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin: 14px 0 12px;
 }
-.news-card p{font-size:.92rem;margin-bottom:20px;flex:1}
-.read-more{
-  font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--gold);font-weight:500;
-  display:inline-flex;align-items:center;gap:8px;
-  transition:gap .3s var(--ease);
+.news-card__body p { font-size: 0.92rem; color: var(--text-soft); margin-bottom: 18px; }
+.news-card__link {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+  display: inline-flex; gap: 8px;
+  transition: gap 0.3s var(--ease);
 }
-.read-more:hover{gap:14px}
+.news-card__link:hover { gap: 14px; }
 
 /* ============================================================
-   8. MINISTRIES / MILESTONES OF FAITH
+   8. SACRAMENTS
 ============================================================ */
-.faith__grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+.sacr__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 22px;
 }
-.faith-card{
-  background:var(--bg);border:1px solid var(--line);
-  padding:42px 28px;text-align:center;
-  transition:border-color .35s var(--ease),transform .35s var(--ease),box-shadow .35s var(--ease);
+.sacr-card {
+  background: var(--white);
+  border: 1px solid var(--grey-line);
+  padding: 34px 16px;
+  text-align: center;
+  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
-.faith-card:hover{
-  border-color:var(--gold);transform:translateY(-4px);
-  box-shadow:0 16px 38px rgba(27,42,74,.08);
+.sacr-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(27, 42, 74, 0.08);
 }
-.faith-card__icon{
-  width:58px;height:58px;margin:0 auto 20px;color:var(--gold);
+.sacr-card svg { width: 40px; height: 40px; margin: 0 auto 18px; color: var(--gold); }
+.sacr-card span {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--navy);
+  font-weight: 500;
 }
-.faith-card__icon svg{width:100%;height:100%;stroke:var(--gold);fill:none;stroke-width:1.4}
-.faith-card h3{font-size:1.4rem;margin-bottom:10px}
-.faith-card p{font-size:.9rem;color:var(--text)}
 
 /* ============================================================
    9. PHOTO GALLERY STRIP
 ============================================================ */
-.gallery{padding:96px 0 80px;background:var(--bg)}
-.gallery__scroll{
-  display:flex;gap:22px;overflow-x:auto;padding:6px 28px 22px;
-  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+.gallery { padding: 92px 0; background: var(--white); }
+.gallery__track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 6px 28px 22px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
 }
-.gallery__scroll::-webkit-scrollbar{height:6px}
-.gallery__scroll::-webkit-scrollbar-thumb{background:var(--gold);border-radius:4px}
-.gallery__scroll::-webkit-scrollbar-track{background:var(--grey)}
-.gallery-item{flex:0 0 360px;scroll-snap-align:start}
-.gallery-item__box{
-  aspect-ratio:4/3;
-  background:linear-gradient(150deg,var(--navy-soft),var(--navy));
-  position:relative;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.35);
+.gallery__track::-webkit-scrollbar { height: 6px; }
+.gallery__track::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+.gallery__track::-webkit-scrollbar-track { background: var(--grey-line); }
+.gallery-item { flex: 0 0 340px; scroll-snap-align: start; }
+.gallery-item__box {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #e4e0d8, #cfcabf);
+  position: relative;
+  overflow: hidden;
 }
-.gallery-item__box::after{
-  content:"";position:absolute;inset:0;opacity:.12;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Crect x='18' y='24' width='54' height='42' rx='3'/%3E%3Ccircle cx='35' cy='40' r='5'/%3E%3Cpath d='M18 58 l16-14 12 10 14-16 12 14'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:90px 90px;
+.gallery-item__box::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 70% 30%, rgba(27,42,74,0.12), transparent 60%);
 }
-.gallery-item__box svg{width:46px;height:46px;position:relative;z-index:1}
-.gallery-item__cap{
-  font-family:var(--serif);font-style:italic;font-size:1rem;
-  color:var(--navy);margin-top:14px;text-align:center;
+.gallery-item figcaption {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.02rem;
+  color: var(--text-soft);
+  margin-top: 12px;
+  padding-left: 2px;
 }
 
 /* ============================================================
    10. CONTACT + MAP
 ============================================================ */
-.contact__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:stretch}
-.contact__info h3{font-size:1.7rem;margin-bottom:24px}
-.contact__list li{
-  display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 60px;
+  align-items: stretch;
 }
-.contact__list li:last-child{border-bottom:none}
-.contact__list .ci-icon{
-  flex:0 0 38px;width:38px;height:38px;
-  border:1px solid var(--gold);border-radius:50%;
-  display:flex;align-items:center;justify-content:center;color:var(--gold);
+.contact__info .eyebrow { display: block; margin-bottom: 14px; }
+.contact__info h2 { font-size: clamp(1.9rem, 3vw, 2.6rem); margin-bottom: 30px; }
+.contact__list li {
+  display: flex; gap: 18px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--grey-line);
 }
-.contact__list .ci-icon svg{width:18px;height:18px;stroke:var(--gold);fill:none;stroke-width:1.5}
-.contact__list .ci-label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:3px}
-.contact__list .ci-val{color:var(--navy);font-size:1rem;font-weight:400}
-.contact__list .ci-val span{display:block;color:var(--text);font-weight:300;font-size:.95rem}
+.contact__list li:last-child { border-bottom: none; }
+.contact__list svg { width: 22px; height: 22px; color: var(--gold); flex-shrink: 0; margin-top: 4px; }
+.contact__list strong { display: block; font-family: var(--sans); font-weight: 500; font-size: 0.74rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--navy); margin-bottom: 4px; }
+.contact__list span { color: var(--text-soft); font-size: 0.96rem; }
 
-/* Styled map placeholder */
-.map-box{
-  min-height:400px;position:relative;background:var(--grey);
-  border:1px solid var(--line);overflow:hidden;
-  display:flex;align-items:center;justify-content:center;
+/* Map placeholder */
+.contact__map {
+  position: relative;
+  min-height: 400px;
+  background:
+    linear-gradient(0deg, rgba(27,42,74,0.04), rgba(27,42,74,0.04)),
+    repeating-linear-gradient(0deg, #eceae4 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, #eceae4 0 1px, transparent 1px 46px),
+    var(--grey-light);
+  border: 1px solid var(--grey-line);
+  display: flex; align-items: center; justify-content: center;
 }
-/* faint road-grid texture */
-.map-box::before{
-  content:"";position:absolute;inset:0;opacity:.5;
-  background-image:
-    linear-gradient(var(--line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:46px 46px;
+.contact__pin {
+  position: relative;
+  text-align: center;
+  color: var(--gold);
 }
-.map-box::after{
-  content:"";position:absolute;top:0;left:30%;width:8px;height:100%;
-  background:#efece5;transform:skewX(-12deg);
+.contact__pin svg { width: 46px; height: 46px; filter: drop-shadow(0 6px 8px rgba(27,42,74,0.2)); }
+.contact__pin span {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--navy);
+  margin-top: 6px;
 }
-.map-pin{position:relative;z-index:2;text-align:center;color:var(--navy)}
-.map-pin svg{width:46px;height:46px;color:var(--gold);filter:drop-shadow(0 6px 10px rgba(27,42,74,.25))}
-.map-pin p{font-family:var(--serif);font-style:italic;margin-top:8px;font-size:1.05rem;color:var(--navy)}
 
 /* ============================================================
    11. FOOTER
 ============================================================ */
-.footer{background:var(--navy);color:#c4cbd8}
-.footer__top{
-  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;
-  padding:72px 0 56px;
+.footer { background: var(--navy); color: rgba(255, 255, 255, 0.72); }
+.footer__top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 50px;
+  padding: 76px 0 50px;
 }
-.footer__logo{font-family:var(--serif);font-size:1.7rem;color:#fff;font-weight:600;margin-bottom:6px}
-.footer__logo span{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.32em;color:var(--gold-soft);margin-top:3px;text-transform:uppercase}
-.footer__mission{font-size:.92rem;color:#9aa3b4;max-width:300px;margin-top:18px;line-height:1.8}
-.footer h4{
-  font-family:var(--sans);font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--gold-soft);margin-bottom:22px;font-weight:500;
+.footer__logo { font-family: var(--serif); color: var(--white); font-size: 1.7rem; font-weight: 600; margin-bottom: 16px; }
+.footer__logo span { display: block; font-family: var(--sans); font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold-soft); margin-top: 2px; }
+.footer__top p { font-size: 0.92rem; line-height: 1.8; max-width: 320px; }
+.footer__col h4 {
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  font-weight: 500;
 }
-.footer__links li,.footer__hours li{margin-bottom:13px;font-size:.92rem;color:#9aa3b4}
-.footer__links a{transition:color .25s var(--ease)}
-.footer__links a:hover{color:#fff}
-.footer__hours li b{color:#fff;font-weight:400}
-.footer__bottom{
-  border-top:1px solid rgba(184,150,46,.4);
-  display:flex;align-items:center;justify-content:space-between;
-  padding:24px 0;font-size:.8rem;color:#8b95a8;
+.footer__col ul li { padding: 7px 0; }
+.footer__col ul li a, .footer__col ul li span { font-size: 0.92rem; color: rgba(255,255,255,0.7); transition: color 0.3s; }
+.footer__col ul li a:hover { color: var(--gold-soft); }
+.footer__col ul li span b { color: var(--white); font-weight: 400; }
+
+.footer__bottom {
+  border-top: 1px solid rgba(184, 150, 46, 0.4);
+  padding: 24px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
 }
-.footer__bottom .f-socials{display:flex;gap:16px}
-.footer__bottom .f-socials a{color:#8b95a8;transition:color .25s var(--ease)}
-.footer__bottom .f-socials a:hover{color:var(--gold-soft)}
-.footer__bottom .f-socials svg{width:17px;height:17px}
+.footer__bottom .socials { display: flex; gap: 16px; }
+.footer__bottom .socials a { color: rgba(255,255,255,0.6); transition: color 0.3s; display: inline-flex; }
+.footer__bottom .socials a:hover { color: var(--gold-soft); }
+.footer__bottom .socials svg { width: 17px; height: 17px; }
 
 /* ============================================================
-   SCROLL REVEAL (fade-up)
+   SCROLL FADE-UP ANIMATION
 ============================================================ */
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal.visible{opacity:1;transform:none}
-
-/* Honour reduced-motion preferences */
-@media (prefers-reduced-motion:reduce){
-  *{animation:none !important;scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
 }
-
-/* Keyboard focus visibility */
-a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.reveal.visible { opacity: 1; transform: translateY(0); }
 
 /* ============================================================
    RESPONSIVE
 ============================================================ */
-@media (max-width:980px){
-  .welcome__grid,.contact__grid{grid-template-columns:1fr;gap:44px}
-  .times__grid,.news__grid{grid-template-columns:1fr 1fr}
-  .faith__grid{grid-template-columns:1fr 1fr}
-  .footer__top{grid-template-columns:1fr 1fr;gap:40px}
-  .footer__mission{max-width:none}
+@media (max-width: 980px) {
+  .welcome__grid, .contact__grid { grid-template-columns: 1fr; gap: 44px; }
+  .schedule__grid, .news__grid { grid-template-columns: 1fr 1fr; }
+  .sacr__grid { grid-template-columns: repeat(3, 1fr); }
+  .footer__top { grid-template-columns: 1fr 1fr; gap: 40px; }
 }
 
-@media (max-width:760px){
-  .section{padding:70px 0}
-  .topbar__welcome{display:none}
+@media (max-width: 760px) {
+  .section { padding: 64px 0; }
+  .topbar__welcome { display: none; }
 
-  /* Collapse nav into mobile menu */
-  .hamburger{display:block}
-  .nav__links{
-    position:absolute;top:100%;left:0;right:0;
-    flex-direction:column;gap:0;
-    background:var(--bg);border-top:1px solid var(--line);
-    box-shadow:0 18px 30px rgba(27,42,74,.12);
-    max-height:0;overflow:hidden;
-    transition:max-height .4s var(--ease);
+  /* Mobile nav drawer */
+  .nav__links {
+    position: fixed;
+    top: 0; right: -100%;
+    height: 100vh;
+    width: min(78vw, 320px);
+    background: var(--navy);
+    flex-direction: column;
+    justify-content: center;
+    gap: 26px;
+    padding: 40px;
+    transition: right 0.4s var(--ease);
+    z-index: 200;
   }
-  .nav__links.open{max-height:420px}
-  .nav__links a{padding:16px 28px;border-bottom:1px solid var(--line);letter-spacing:.1em}
-  .nav__links a::after{display:none}
-  .nav__cta-wrap{display:none}      /* CTA shown inside mobile menu instead */
-  .nav__links .btn-cta-mobile{display:block;margin:18px 28px 24px;text-align:center}
+  .nav__links.open { right: 0; }
+  .nav__links a { color: var(--white); font-size: 1rem; }
+  .nav__links a::after { background: var(--gold-soft); }
+  .nav__burger { display: flex; z-index: 201; }
+  .nav__cta .btn { display: none; }
 
-  .times__grid,.news__grid,.faith__grid{grid-template-columns:1fr}
-  .footer__top{grid-template-columns:1fr}
-  .gallery-item{flex-basis:280px}
-  .hero{min-height:80vh}
+  .schedule__grid, .news__grid, .sacr__grid { grid-template-columns: 1fr; }
+  .footer__top { grid-template-columns: 1fr; gap: 36px; }
+  .footer__bottom { flex-direction: column; gap: 14px; text-align: center; }
+  .gallery-item { flex-basis: 78vw; }
+  .hero { min-height: 80vh; }
 }
-.nav__links .btn-cta-mobile{display:none}  /* hidden on desktop */
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Visible keyboard focus */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
 </style>
 </head>
 
@@ -568,18 +662,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
      1. TOP BAR
 ============================================================ -->
 <div class="topbar">
-  <div class="container topbar__inner">
-    <div class="topbar__welcome">Welcome to Gereja Bethel Malaysia — Selamat Datang</div>
+  <div class="container">
+    <span class="topbar__welcome">Selamat Datang ke Gereja Bethel Malaysia</span>
     <div class="topbar__right">
       <div class="topbar__socials">
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l.5-3H14V4.5c0-.9.3-1.5 1.6-1.5H17V.3C16.6.2 15.6 0 14.5 0 12 0 10.3 1.5 10.3 4.2V6H7.5v3h2.8v9H14V9z"/></svg></a>
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.5zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l.4-3H14V4.2c0-.8.3-1.4 1.5-1.4H17V.1C16.7.1 15.6 0 14.4 0 11.9 0 10 1.5 10 4v2H7v3h3v9h4V9z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5c-.3-1.1-1-1.9-2.1-2.2C19 4.8 12 4.8 12 4.8s-7 0-8.9.5C2 5.6 1.3 6.4 1 7.5.5 9.4.5 12 .5 12s0 2.6.5 4.5c.3 1.1 1 1.9 2.1 2.2 1.9.5 8.9.5 8.9.5s7 0 8.9-.5c1.1-.3 1.8-1.1 2.1-2.2.5-1.9.5-4.5.5-4.5s0-2.6-.5-4.5zM9.7 15.5v-7l6 3.5-6 3.5z"/></svg></a>
       </div>
-      <div class="lang-toggle">
-        <button class="active" data-lang="en">EN</button>
-        <span class="sep">|</span>
-        <button data-lang="bm">BM</button>
+      <div class="topbar__lang">
+        <button>EN</button>
+        <span>/</span>
+        <button class="is-active">BM</button>
       </div>
     </div>
   </div>
@@ -588,28 +682,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <!-- ============================================================
      2. STICKY NAVBAR
 ============================================================ -->
-<nav class="nav" id="nav">
-  <div class="container nav__inner">
-    <a href="#home" class="nav__logo">Gereja Bethel<span>Malaysia</span></a>
+<nav class="nav" id="navbar">
+  <div class="container">
+    <a href="#home" class="nav__logo">
+      Gereja Bethel
+      <span>Malaysia</span>
+    </a>
 
     <ul class="nav__links" id="navLinks">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#times">Service Times</a></li>
-      <li><a href="#ministries">Ministries</a></li>
-      <li><a href="#news">News</a></li>
-      <li><a href="#contact">Contact</a></li>
-      <!-- CTA shown only inside the mobile dropdown -->
-      <a href="#contact" class="btn-cta btn-cta-mobile">Plan a Visit</a>
+      <li><a href="#home">Utama</a></li>
+      <li><a href="#about">Tentang Kami</a></li>
+      <li><a href="#schedule">Waktu Ibadah</a></li>
+      <li><a href="#sacraments">Sakramen</a></li>
+      <li><a href="#news">Berita</a></li>
+      <li><a href="#contact">Hubungi</a></li>
     </ul>
 
-    <div class="nav__cta-wrap">
-      <a href="#contact" class="btn-cta">Plan a Visit</a>
+    <div class="nav__cta">
+      <a href="#contact" class="btn btn--outline-gold">Rancang Lawatan</a>
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-
-    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
   </div>
 </nav>
 
@@ -618,21 +712,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 ============================================================ -->
 <header class="hero" id="home">
   <div class="hero__bg"></div>
-  <div class="hero__content">
-    <span class="eyebrow">Welcome</span>
-    <h1>Where Faith Becomes<br /><em>a Family</em></h1>
+  <div class="hero__inner">
+    <span class="eyebrow">Selamat Datang</span>
+    <h1>Tempat Bernaung,<br />Keluarga untuk <em>Pulang</em></h1>
     <p class="hero__sub">
-      Join us as we worship, grow, and serve together — a community rooted in the
-      love of Jesus Christ, here in the heart of Johor. Wherever you are on your
-      journey, there is a place for you here.
+      Di mana pun anda berada dalam perjalanan iman, ada tempat untuk anda di sini.
+      Datanglah seadanya — untuk beribadah, bertumbuh, dan mengenali kasih Tuhan bersama-sama.
     </p>
-    <div class="hero__btns">
-      <a href="#times" class="btn btn--gold">Join Us Sunday</a>
-      <a href="#" class="btn btn--ghost">Watch Live</a>
+    <div class="hero__buttons">
+      <a href="#schedule" class="btn btn--gold">Sertai Ibadah Ahad</a>
+      <a href="#" class="btn btn--outline-white">Tonton Secara Langsung</a>
     </div>
   </div>
-  <a href="#welcome" class="hero__scroll" aria-label="Scroll down">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+  <a href="#about" class="hero__scroll" aria-label="Scroll down">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
   </a>
 </header>
 
@@ -641,53 +734,43 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 ============================================================ -->
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
-    <span><b>Sunday Worship</b> &nbsp;8:00 AM &bull; 10:00 AM &bull; 5:00 PM</span>
-    <span>&bull;</span>
-    <span><b>Friday Prayer Meeting</b> &nbsp;8:00 PM</span>
-    <span>&bull;</span>
-    <span><b>All Are Welcome</b></span>
-    <span>&bull;</span>
-    <!-- duplicated for a seamless loop -->
-    <span><b>Sunday Worship</b> &nbsp;8:00 AM &bull; 10:00 AM &bull; 5:00 PM</span>
-    <span>&bull;</span>
-    <span><b>Friday Prayer Meeting</b> &nbsp;8:00 PM</span>
-    <span>&bull;</span>
-    <span><b>All Are Welcome</b></span>
-    <span>&bull;</span>
+    <!-- duplicated content for seamless loop -->
+    <span>Ibadah Ahad <b>8:00 PG</b> • <b>10:00 PG</b> • <b>12:00 TGH</b> &nbsp;•&nbsp; Pertemuan Doa: Rabu <b>8:00 MLM</b> &nbsp;•&nbsp; Sesi Pengakuan: Sabtu <b>3:00–4:30 PTG</b> &nbsp;•&nbsp;&nbsp; </span>
+    <span>Ibadah Ahad <b>8:00 PG</b> • <b>10:00 PG</b> • <b>12:00 TGH</b> &nbsp;•&nbsp; Pertemuan Doa: Rabu <b>8:00 MLM</b> &nbsp;•&nbsp; Sesi Pengakuan: Sabtu <b>3:00–4:30 PTG</b> &nbsp;•&nbsp;&nbsp; </span>
   </div>
 </div>
 
 <!-- ============================================================
      5. WELCOME SECTION
 ============================================================ -->
-<section class="section section--grey" id="welcome">
-  <div class="container welcome__grid reveal">
-    <!-- Scripture pull-quote -->
-    <div class="scripture">
-      <blockquote>"I was glad when they said unto me, Let us go into the house of the LORD."</blockquote>
-      <cite>Psalm 122:1</cite>
-    </div>
+<section class="section section--grey" id="about">
+  <div class="container">
+    <div class="welcome__grid reveal">
+      <blockquote class="welcome__quote">
+        <p>"Sebab di mana dua atau tiga orang berkumpul dalam nama-Ku, di situ Aku ada di tengah-tengah mereka."</p>
+        <cite>Matius 18:20</cite>
+      </blockquote>
 
-    <!-- Pastor's welcome -->
-    <div class="pastor" id="about">
-      <span class="eyebrow pastor__label">A Word of Welcome</span>
-      <h3>You Belong Here</h3>
-      <p>
-        On behalf of our whole church family, it is my joy to welcome you. Whether you
-        are exploring faith for the very first time or searching for a place to call
-        home, there is a seat saved for you.
-      </p>
-      <p>
-        We are ordinary people serving an extraordinary God — and we would be honoured
-        to walk this journey of faith alongside you. Come just as you are.
-      </p>
-      <div class="pastor__sign">
-        <div class="pastor__portrait" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg>
-        </div>
-        <div>
-          <div class="pastor__name">Pdt. Andrew Tan</div>
-          <div class="pastor__title">Senior Pastor &middot; Gembala Sidang</div>
+      <div class="welcome__msg">
+        <span class="eyebrow">Sepatah Kata Aluan</span>
+        <h2>Anda Dialu-alukan di Sini</h2>
+        <p>
+          Selama lebih tiga dekad, Gereja Bethel Malaysia menjadi tempat ibadah,
+          doa, dan persekutuan di tengah-tengah Kuala Lumpur. Kami sebuah komuniti
+          biasa yang dipersatukan oleh anugerah yang luar biasa.
+        </p>
+        <p>
+          Sama ada anda hadir buat kali pertama atau kembali selepas bertahun-tahun,
+          pintu dan hati kami sentiasa terbuka untuk anda. Di sini anda akan menemui
+          keluarga yang berdoa bersama anda, melangkah bersama anda, dan turut
+          bergembira bersama anda.
+        </p>
+        <div class="welcome__pastor">
+          <div class="welcome__portrait">DL</div>
+          <div>
+            <strong>Pastor Daniel Lim</strong>
+            <span>Gembala Sidang</span>
+          </div>
         </div>
       </div>
     </div>
@@ -695,49 +778,49 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 </section>
 
 <!-- ============================================================
-     6. SERVICE TIMES
+     6. MASS & SERVICE TIMES
 ============================================================ -->
-<section class="section" id="times">
+<section class="section section--white" id="schedule">
   <div class="container">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Schedule</span>
-      <h2>Service Times</h2>
-      <div class="rule"></div>
+    <div class="section-head reveal">
+      <span class="eyebrow">Jadual</span>
+      <h2>Waktu Ibadah & Kebaktian</h2>
+      <p>Berhimpunlah bersama kami sepanjang minggu. Semua dialu-alukan di setiap ibadah.</p>
     </div>
 
-    <div class="times__grid reveal">
-      <!-- Sunday -->
-      <div class="time-card">
-        <span class="time-card__tag">Lord's Day</span>
-        <h3>Sunday Worship</h3>
+    <div class="schedule__grid">
+      <article class="sched-card reveal">
+        <span class="eyebrow">Hari Tuhan</span>
+        <h3>Ahad</h3>
         <ul>
-          <li><span class="t-name">English Service</span><span class="t-time">8:00 AM</span></li>
-          <li><span class="t-name">Bahasa Malaysia</span><span class="t-time">10:00 AM</span></li>
-          <li><span class="t-name">Evening &amp; Youth</span><span class="t-time">5:00 PM</span></li>
+          <li><span>Ibadah Pertama</span><span>8:00 PG</span></li>
+          <li><span>Ibadah Keluarga</span><span>10:00 PG</span></li>
+          <li><span>Ibadah Bahasa Inggeris</span><span>12:00 TGH</span></li>
+          <li><span>Ibadah Belia</span><span>5:00 PTG</span></li>
         </ul>
-      </div>
+      </article>
 
-      <!-- Weekday -->
-      <div class="time-card">
-        <span class="time-card__tag">Mid-Week</span>
-        <h3>Weekday Gatherings</h3>
+      <article class="sched-card reveal">
+        <span class="eyebrow">Pertengahan Minggu</span>
+        <h3>Hari Biasa</h3>
         <ul>
-          <li><span class="t-name">Cell Groups</span><span class="t-time">Tue 8:00 PM</span></li>
-          <li><span class="t-name">Bible Study</span><span class="t-time">Wed 8:00 PM</span></li>
-          <li><span class="t-name">Prayer Meeting</span><span class="t-time">Fri 8:00 PM</span></li>
+          <li><span>Doa Pagi</span><span>6:30 PG</span></li>
+          <li><span>Pemahaman Alkitab (Sel)</span><span>8:00 MLM</span></li>
+          <li><span>Pertemuan Doa (Rab)</span><span>8:00 MLM</span></li>
+          <li><span>Kumpulan Sel (Jum)</span><span>8:00 MLM</span></li>
         </ul>
-      </div>
+      </article>
 
-      <!-- Special -->
-      <div class="time-card">
-        <span class="time-card__tag">Special Services</span>
-        <h3>Sacred Moments</h3>
+      <article class="sched-card reveal">
+        <span class="eyebrow">Hari Istimewa</span>
+        <h3>Hari Kudus</h3>
         <ul>
-          <li><span class="t-name">Holy Communion</span><span class="t-time">1st Sunday</span></li>
-          <li><span class="t-name">Water Baptism</span><span class="t-time">By Appt.</span></li>
-          <li><span class="t-name">Child Dedication</span><span class="t-time">By Request</span></li>
+          <li><span>Malam Krismas</span><span>9:00 MLM</span></li>
+          <li><span>Jumaat Agung</span><span>9:00 PG</span></li>
+          <li><span>Subuh Paskah</span><span>6:00 PG</span></li>
+          <li><span>Malam Berjaga</span><span>10:30 MLM</span></li>
         </ul>
-      </div>
+      </article>
     </div>
   </div>
 </section>
@@ -747,58 +830,43 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 ============================================================ -->
 <section class="section section--grey" id="news">
   <div class="container">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Latest</span>
-      <h2>News &amp; Announcements</h2>
-      <div class="rule"></div>
+    <div class="section-head reveal">
+      <span class="eyebrow">Berita & Pengumuman</span>
+      <h2>Hal Terkini</h2>
+      <p>Kekal terhubung dengan kehidupan dan pelayanan keluarga gereja kami.</p>
     </div>
 
-    <div class="news__grid reveal">
-      <!-- Card 1 -->
-      <article class="news-card">
+    <div class="news__grid">
+      <article class="news-card reveal">
         <div class="news-card__img"></div>
         <div class="news-card__body">
-          <span class="eyebrow">Event</span>
-          <h3><a href="#">Easter Celebration Service 2026</a></h3>
-          <div class="news-card__date">12 April 2026 &middot; Main Sanctuary</div>
-          <p>
-            Come and celebrate the risen Christ with us across all three services.
-            Bring your family and friends for a morning of joyful worship, the Word,
-            and fellowship over breakfast afterwards.
-          </p>
-          <a href="#" class="read-more">Read More &rarr;</a>
+          <span class="eyebrow">Pelayanan</span>
+          <h3>Ahad Baptisan Sempena Paskah</h3>
+          <span class="news-card__date">12 April 2026</span>
+          <p>Kami bersukacita menyambut dua puluh empat orang percaya yang akan mengakui iman mereka secara terbuka melalui baptisan air pada Ahad Kebangkitan ini.</p>
+          <a href="#" class="news-card__link">Baca Lanjut →</a>
         </div>
       </article>
 
-      <!-- Card 2 -->
-      <article class="news-card">
+      <article class="news-card reveal">
         <div class="news-card__img"></div>
         <div class="news-card__body">
-          <span class="eyebrow">Outreach</span>
-          <h3><a href="#">Reaching Out to the Tampoi Community</a></h3>
-          <div class="news-card__date">28 March 2026 &middot; Community Hall</div>
-          <p>
-            Our monthly outreach is back. Join the team as we share groceries, a warm
-            meal, and the love of Jesus with neighbours around Tampoi. Volunteers and
-            donations are warmly welcomed.
-          </p>
-          <a href="#" class="read-more">Read More &rarr;</a>
+          <span class="eyebrow">Jangkauan</span>
+          <h3>Kempen Bantuan Makanan Komuniti</h3>
+          <span class="news-card__date">28 Mac 2026</span>
+          <p>Sertai pasukan jangkauan kami membawa bekalan makanan dan harapan kepada keluarga di seluruh Lembah Klang pada musim memberi ini.</p>
+          <a href="#" class="news-card__link">Baca Lanjut →</a>
         </div>
       </article>
 
-      <!-- Card 3 -->
-      <article class="news-card">
+      <article class="news-card reveal">
         <div class="news-card__img"></div>
         <div class="news-card__body">
-          <span class="eyebrow">Discipleship</span>
-          <h3><a href="#">New Membership Class Begins This June</a></h3>
-          <div class="news-card__date">8 June 2026 &middot; Room 201</div>
-          <p>
-            Ready to take your next step? Our four-week membership class explores who we
-            are, what we believe, and how you can belong and serve. Speak to any usher
-            to register.
-          </p>
-          <a href="#" class="read-more">Read More &rarr;</a>
+          <span class="eyebrow">Pujian</span>
+          <h3>Malam Pujian & Doa</h3>
+          <span class="news-card__date">15 Mac 2026</span>
+          <p>Satu malam yang dikhaskan untuk mencari hadirat Tuhan melalui lagu dan doa syafaat. Bawa seorang rakan — pintu dibuka pada 7:30 malam di ruang ibadah utama.</p>
+          <a href="#" class="news-card__link">Baca Lanjut →</a>
         </div>
       </article>
     </div>
@@ -806,72 +874,41 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 </section>
 
 <!-- ============================================================
-     8. MINISTRIES / MILESTONES OF FAITH
-     (Protestant ordinances & ministries — adapted from the
-      Catholic "sacraments" reference to fit GBM accurately.)
+     8. SACRAMENTS
 ============================================================ -->
-<section class="section" id="ministries">
+<section class="section section--grey" id="sacraments" style="background: var(--white);">
   <div class="container">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Journey of Faith</span>
-      <h2>Sacred Milestones We Share</h2>
-      <div class="rule"></div>
+    <div class="section-head reveal">
+      <span class="eyebrow">Sarana Anugerah</span>
+      <h2>Sakramen</h2>
+      <p>Detik-detik suci yang mempertemukan kita dengan anugerah Tuhan di setiap musim kehidupan.</p>
     </div>
 
-    <div class="faith__grid reveal">
-      <!-- Baptism -->
-      <div class="faith-card">
-        <div class="faith-card__icon">
-          <svg viewBox="0 0 48 48"><path d="M24 6c5 7 11 13 11 20a11 11 0 0 1-22 0c0-7 6-13 11-20z"/><path d="M18 28a6 6 0 0 0 6 6"/></svg>
-        </div>
-        <h3>Baptism</h3>
-        <p>A public declaration of new life in Christ, celebrated through full immersion in water.</p>
-      </div>
-
-      <!-- Holy Communion -->
-      <div class="faith-card">
-        <div class="faith-card__icon">
-          <svg viewBox="0 0 48 48"><path d="M16 10h16l-2 12a6 6 0 0 1-12 0z"/><line x1="24" y1="28" x2="24" y2="38"/><line x1="16" y1="40" x2="32" y2="40"/></svg>
-        </div>
-        <h3>Holy Communion</h3>
-        <p>Monthly we gather at the Lord's Table to remember His body broken and blood shed for us.</p>
-      </div>
-
-      <!-- Child Dedication -->
-      <div class="faith-card">
-        <div class="faith-card__icon">
-          <svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="6"/><path d="M14 40c0-7 4-12 10-12s10 5 10 12"/><path d="M24 31v6M21 34h6"/></svg>
-        </div>
-        <h3>Child Dedication</h3>
-        <p>Families present their little ones before God, committing to raise them in faith and love.</p>
-      </div>
-
-      <!-- Marriage -->
-      <div class="faith-card">
-        <div class="faith-card__icon">
-          <svg viewBox="0 0 48 48"><circle cx="19" cy="26" r="9"/><circle cx="29" cy="26" r="9"/><path d="M16 14l3 4 3-4M26 14l3 4 3-4"/></svg>
-        </div>
-        <h3>Marriage</h3>
-        <p>We honour marriage as a covenant blessed by God and walk with couples in preparation.</p>
-      </div>
-
-      <!-- Discipleship -->
-      <div class="faith-card">
-        <div class="faith-card__icon">
-          <svg viewBox="0 0 48 48"><path d="M24 14c-4-3-9-3-13-2v22c4-1 9-1 13 2 4-3 9-3 13-2V12c-4-1-9-1-13 2z"/><line x1="24" y1="14" x2="24" y2="38"/></svg>
-        </div>
-        <h3>Discipleship</h3>
-        <p>Through cell groups and Bible study, we grow together into mature followers of Christ.</p>
-      </div>
-
-      <!-- Prayer & Healing -->
-      <div class="faith-card">
-        <div class="faith-card__icon">
-          <svg viewBox="0 0 48 48"><path d="M24 12c2 4 6 5 6 5"/><path d="M24 12c-2 4-6 5-6 5"/><path d="M16 17c0 9 4 18 8 21 4-3 8-12 8-21"/><path d="M20 17v6M28 17v6"/></svg>
-        </div>
-        <h3>Prayer &amp; Healing</h3>
-        <p>We believe in a God who hears and heals. Our prayer team stands ready to pray with you.</p>
-      </div>
+    <div class="sacr__grid">
+      <article class="sacr-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3c-3 4-5 6-5 9a5 5 0 0010 0c0-3-2-5-5-9z"/></svg>
+        <span>Baptisan</span>
+      </article>
+      <article class="sacr-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 4h8M9 4c0 4 1 6 3 6s3-2 3-6M12 10v7M8 21h8"/></svg>
+        <span>Perjamuan Kudus</span>
+      </article>
+      <article class="sacr-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l1.6 3.6L17 7l-2.6 2.4L15 13l-3-1.8L9 13l.6-3.6L7 7l3.4-1.4z"/><path d="M12 13v9M9 19h6"/></svg>
+        <span>Penguatan</span>
+      </article>
+      <article class="sacr-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8.5" cy="9" r="3"/><circle cx="15.5" cy="9" r="3"/><path d="M5 20c0-2.5 1.6-4 3.5-4s3.5 1.5 3.5 4M12 20c0-2.5 1.6-4 3.5-4s3.5 1.5 3.5 4"/></svg>
+        <span>Perkahwinan</span>
+      </article>
+      <article class="sacr-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2v20M7 7h10M9 22h6"/><path d="M12 2c1.5 1.5 1.5 3.5 0 5-1.5-1.5-1.5-3.5 0-5z"/></svg>
+        <span>Pentahbisan</span>
+      </article>
+      <article class="sacr-card reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 13a5 5 0 0010 0M12 3v6M9.5 6.5L12 9l2.5-2.5"/><path d="M5 17h14"/></svg>
+        <span>Pengurapan</span>
+      </article>
     </div>
   </div>
 </section>
@@ -881,34 +918,31 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 ============================================================ -->
 <section class="gallery" id="gallery">
   <div class="container">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Life Together</span>
-      <h2>Moments of Our Church Family</h2>
-      <div class="rule"></div>
+    <div class="section-head reveal" style="margin-bottom: 40px;">
+      <span class="eyebrow">Komuniti Kami</span>
+      <h2>Detik Anugerah</h2>
     </div>
   </div>
-
-  <div class="gallery__scroll reveal">
-    <!-- Each box is a 4:3 placeholder; replace bg with a real photo when ready -->
+  <div class="gallery__track reveal">
     <figure class="gallery-item">
-      <div class="gallery-item__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 4-5 5 6"/></svg></div>
-      <figcaption class="gallery-item__cap">Sunday Worship Together</figcaption>
+      <div class="gallery-item__box"></div>
+      <figcaption>Ibadah pagi Ahad di ruang ibadah utama</figcaption>
     </figure>
     <figure class="gallery-item">
-      <div class="gallery-item__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 4-5 5 6"/></svg></div>
-      <figcaption class="gallery-item__cap">Baptism by the River</figcaption>
+      <div class="gallery-item__box"></div>
+      <figcaption>Pelayanan kanak-kanak dan Sekolah Minggu</figcaption>
     </figure>
     <figure class="gallery-item">
-      <div class="gallery-item__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 4-5 5 6"/></svg></div>
-      <figcaption class="gallery-item__cap">Youth Camp 2025</figcaption>
+      <div class="gallery-item__box"></div>
+      <figcaption>Ibadah baptisan di tepi sungai</figcaption>
     </figure>
     <figure class="gallery-item">
-      <div class="gallery-item__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 4-5 5 6"/></svg></div>
-      <figcaption class="gallery-item__cap">Serving the Community</figcaption>
+      <div class="gallery-item__box"></div>
+      <figcaption>Perayaan Kesyukuran Menuai tahunan</figcaption>
     </figure>
     <figure class="gallery-item">
-      <div class="gallery-item__box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M3 17l5-4 4 3 4-5 5 6"/></svg></div>
-      <figcaption class="gallery-item__cap">Christmas Celebration</figcaption>
+      <div class="gallery-item__box"></div>
+      <figcaption>Retret belia di Cameron Highlands</figcaption>
     </figure>
   </div>
 </section>
@@ -918,53 +952,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 ============================================================ -->
 <section class="section section--grey" id="contact">
   <div class="container">
-    <div class="sec-head reveal">
-      <span class="eyebrow">Visit Us</span>
-      <h2>Plan a Visit</h2>
-      <div class="rule"></div>
-    </div>
-
     <div class="contact__grid reveal">
-      <!-- Info column -->
       <div class="contact__info">
-        <h3>We'd Love to Meet You</h3>
+        <span class="eyebrow">Lawati Kami</span>
+        <h2>Kami Menantikan Kehadiran Anda</h2>
         <ul class="contact__list">
           <li>
-            <span class="ci-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
-            <div>
-              <span class="ci-label">Address</span>
-              <span class="ci-val">No. 12, Jalan Tampoi 7/1<span>Kawasan Perindustrian Tampoi, 81200 Johor Bahru, Johor</span></span>
-            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <div><strong>Alamat</strong><span>No. 28, Jalan Damai Setia, Taman Desa, 58100 Kuala Lumpur, Malaysia</span></div>
           </li>
           <li>
-            <span class="ci-icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l2 5v3a1 1 0 0 1-1 1A17 17 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></span>
-            <div>
-              <span class="ci-label">Phone</span>
-              <span class="ci-val">+60 7-237 8800</span>
-            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3-8.6A2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .3 1.9.6 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.1a2 2 0 012.1-.5c.9.3 1.8.5 2.8.6a2 2 0 011.8 2z"/></svg>
+            <div><strong>Telefon</strong><span>+60 3-7980 1234</span></div>
           </li>
           <li>
-            <span class="ci-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-            <div>
-              <span class="ci-label">Email</span>
-              <span class="ci-val">hello@gerejabethel.org.my</span>
-            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+            <div><strong>E-mel</strong><span>hello@gerejabethel.my</span></div>
           </li>
           <li>
-            <span class="ci-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-            <div>
-              <span class="ci-label">Office Hours</span>
-              <span class="ci-val">Tue – Fri, 9:00 AM – 5:00 PM<span>Sunday, 7:30 AM – 1:00 PM</span></span>
-            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div><strong>Waktu Pejabat</strong><span>Selasa – Jumaat, 9:00 PG – 5:00 PTG &nbsp;|&nbsp; Isnin Tutup</span></div>
           </li>
         </ul>
       </div>
 
-      <!-- Map placeholder -->
-      <div class="map-box" role="img" aria-label="Map showing the location of Gereja Bethel Malaysia in Tampoi, Johor Bahru">
-        <div class="map-pin">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>
-          <p>Gereja Bethel Malaysia, Tampoi</p>
+      <div class="contact__map" role="img" aria-label="Peta menunjukkan lokasi Gereja Bethel Malaysia">
+        <div class="contact__pin">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+          <span>Gereja Bethel Malaysia</span>
         </div>
       </div>
     </div>
@@ -977,46 +992,46 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 <footer class="footer">
   <div class="container">
     <div class="footer__top">
-      <!-- Brand + mission -->
       <div>
-        <div class="footer__logo">Gereja Bethel<span>Malaysia</span></div>
-        <p class="footer__mission">
-          A community of faith, hope, and love — making disciples of Jesus Christ
-          in Malaysia and beyond. <em>I Love My Church.</em>
+        <div class="footer__logo">
+          Gereja Bethel
+          <span>Malaysia · Aku Cinta Gerejaku</span>
+        </div>
+        <p>
+          Sebuah komuniti iman di tengah-tengah Kuala Lumpur, yang berdedikasi untuk
+          beribadah kepada Tuhan, bertumbuh dalam anugerah, dan melayani sesama dengan
+          kasih Kristus.
         </p>
       </div>
 
-      <!-- Quick links -->
-      <div>
-        <h4>Quick Links</h4>
-        <ul class="footer__links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#times">Service Times</a></li>
-          <li><a href="#ministries">Ministries</a></li>
-          <li><a href="#news">News</a></li>
-          <li><a href="#contact">Contact</a></li>
+      <div class="footer__col">
+        <h4>Pautan Pantas</h4>
+        <ul>
+          <li><a href="#about">Tentang Kami</a></li>
+          <li><a href="#schedule">Waktu Ibadah</a></li>
+          <li><a href="#sacraments">Sakramen</a></li>
+          <li><a href="#news">Berita & Acara</a></li>
+          <li><a href="#contact">Rancang Lawatan</a></li>
         </ul>
       </div>
 
-      <!-- Service times summary -->
-      <div>
-        <h4>Service Times</h4>
-        <ul class="footer__hours">
-          <li><b>Sunday</b> &nbsp;8:00 AM (EN)</li>
-          <li><b>Sunday</b> &nbsp;10:00 AM (BM)</li>
-          <li><b>Sunday</b> &nbsp;5:00 PM (Evening)</li>
-          <li><b>Friday</b> &nbsp;8:00 PM (Prayer)</li>
+      <div class="footer__col">
+        <h4>Ibadah Ahad</h4>
+        <ul>
+          <li><span><b>Ibadah Pertama</b> — 8:00 PG</span></li>
+          <li><span><b>Ibadah Keluarga</b> — 10:00 PG</span></li>
+          <li><span><b>Ibadah Bahasa Inggeris</b> — 12:00 TGH</span></li>
+          <li><span><b>Ibadah Belia</b> — 5:00 PTG</span></li>
         </ul>
       </div>
     </div>
 
     <div class="footer__bottom">
-      <div>&copy; 2026 Gereja Bethel Malaysia. All rights reserved.</div>
-      <div class="f-socials">
-        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l.5-3H14V4.5c0-.9.3-1.5 1.6-1.5H17V.3C16.6.2 15.6 0 14.5 0 12 0 10.3 1.5 10.3 4.2V6H7.5v3h2.8v9H14V9z"/></svg></a>
-        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5a3 3 0 0 0-2.1-2.1C19 5 12 5 12 5s-7 0-8.9.4A3 3 0 0 0 1 7.5 31 31 0 0 0 .6 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.1C5 19 12 19 12 19s7 0 8.9-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.4 12 31 31 0 0 0 23 7.5zM9.8 15.3V8.7l5.7 3.3-5.7 3.3z"/></svg></a>
+      <span>© 2026 Gereja Bethel Malaysia. Hak cipta terpelihara.</span>
+      <div class="socials">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l.4-3H14V4.2c0-.8.3-1.4 1.5-1.4H17V.1C16.7.1 15.6 0 14.4 0 11.9 0 10 1.5 10 4v2H7v3h3v9h4V9z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.5c-.3-1.1-1-1.9-2.1-2.2C19 4.8 12 4.8 12 4.8s-7 0-8.9.5C2 5.6 1.3 6.4 1 7.5.5 9.4.5 12 .5 12s0 2.6.5 4.5c.3 1.1 1 1.9 2.1 2.2 1.9.5 8.9.5 8.9.5s7 0 8.9-.5c1.1-.3 1.8-1.1 2.1-2.2.5-1.9.5-4.5.5-4.5s0-2.6-.5-4.5zM9.7 15.5v-7l6 3.5-6 3.5z"/></svg></a>
       </div>
     </div>
   </div>
@@ -1026,48 +1041,43 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
      JAVASCRIPT
 ============================================================ -->
 <script>
-/* ---- 1. Navbar shadow on scroll ---- */
-const nav = document.getElementById('nav');
-const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
-window.addEventListener('scroll', onScroll, {passive:true});
+/* ---------- Navbar: shadow on scroll ---------- */
+const navbar = document.getElementById('navbar');
+const onScroll = () => navbar.classList.toggle('scrolled', window.scrollY > 20);
+window.addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-/* ---- 2. Mobile hamburger menu ---- */
-const burger = document.getElementById('hamburger');
-const links  = document.getElementById('navLinks');
+/* ---------- Mobile hamburger menu ---------- */
+const burger   = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+
 burger.addEventListener('click', () => {
-  const open = links.classList.toggle('open');
+  const open = navLinks.classList.toggle('open');
   burger.classList.toggle('open', open);
   burger.setAttribute('aria-expanded', open);
 });
-/* Close the menu after tapping a link (mobile) */
-links.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    links.classList.remove('open');
+
+/* Close drawer when a link is tapped */
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
     burger.classList.remove('open');
-    burger.setAttribute('aria-expanded', false);
+    burger.setAttribute('aria-expanded', 'false');
   });
 });
 
-/* ---- 3. Fade-up reveal on scroll (IntersectionObserver) ---- */
+/* ---------- Fade-up on scroll (IntersectionObserver) ---------- */
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting){
+    if (entry.isIntersecting) {
       entry.target.classList.add('visible');
-      observer.unobserve(entry.target); /* reveal once, then stop watching */
+      observer.unobserve(entry.target);   // reveal once, then stop watching
     }
   });
-}, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-/* ---- 4. Language toggle (visual state only — copy stays EN) ---- */
-document.querySelectorAll('.lang-toggle button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  });
-});
 </script>
+
 </body>
 </html>
